@@ -1,0 +1,54 @@
+import pytest
+
+from calc import add
+
+
+@pytest.mark.parametrize(
+    "a, b, expected",
+    [
+        (1, 1, 2),
+        (2, 3, 5),
+        (0, 0, 0),
+        (0, 7, 7),
+        (7, 0, 7),
+        (-1, -1, -2),
+        (-2, -3, -5),
+        (-2, 3, 1),
+        (-5, 5, 0),
+        (5, -8, -3),
+        (9, -9, 0),
+        (10**18, 10**18, 2 * 10**18),
+        (10**20, 1, 10**20 + 1),
+    ],
+)
+def test_add_integers(a: int, b: int, expected: int) -> None:
+    assert add(a, b) == expected
+
+
+@pytest.mark.parametrize(
+    "a, b, expected",
+    [
+        (1.5, 2.5, 4.0),
+        (0.1, 0.2, 0.3),
+        (-1.25, 0.25, -1.0),
+        (2, 0.5, 2.5),
+    ],
+)
+def test_add_floats_and_mixed(a: float, b: float, expected: float) -> None:
+    assert add(a, b) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("a, b", [(1, 2), (7, 4), (-3, 9), (100, -42), (0.5, 4)])
+def test_add_is_commutative(a: float, b: float) -> None:
+    assert add(a, b) == add(b, a)
+
+
+@pytest.mark.parametrize("a, b, c", [(1, 2, 3), (-4, 10, 7), (0, -1, 1)])
+def test_add_is_associative(a: int, b: int, c: int) -> None:
+    assert add(add(a, b), c) == add(a, add(b, c))
+
+
+@pytest.mark.parametrize("x", [0, 1, -1, 42, 123, 2.5])
+def test_zero_is_identity(x: float) -> None:
+    assert add(x, 0) == x
+    assert add(0, x) == x
