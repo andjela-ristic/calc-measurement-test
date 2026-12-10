@@ -1,6 +1,6 @@
 import pytest
 
-from calc import add
+from calc import add, divide, multiply, subtract
 
 
 @pytest.mark.parametrize(
@@ -52,3 +52,33 @@ def test_add_is_associative(a: int, b: int, c: int) -> None:
 def test_zero_is_identity(x: float) -> None:
     assert add(x, 0) == x
     assert add(0, x) == x
+
+
+@pytest.mark.parametrize(
+    "a, b, expected",
+    [(5, 3, 2), (3, 5, -2), (0, 4, -4), (-2, -3, 1), (7, 0, 7), (0.3, 0.1, 0.2)],
+)
+def test_subtract(a: float, b: float, expected: float) -> None:
+    assert subtract(a, b) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "a, b, expected",
+    [(2, 3, 6), (-2, 3, -6), (-2, -3, 6), (5, 0, 0), (7, 1, 7), (0.1, 3, 0.3)],
+)
+def test_multiply(a: float, b: float, expected: float) -> None:
+    assert multiply(a, b) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "a, b, expected",
+    [(6, 3, 2), (7, 2, 3.5), (-6, 3, -2), (0, 5, 0), (1, 3, 1 / 3)],
+)
+def test_divide(a: float, b: float, expected: float) -> None:
+    assert divide(a, b) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("a", [0, 1, -2.5])
+def test_divide_by_zero_raises(a: float) -> None:
+    with pytest.raises(ZeroDivisionError):
+        divide(a, 0)
