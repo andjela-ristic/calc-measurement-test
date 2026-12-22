@@ -18,11 +18,17 @@ def divide(a: float, b: float) -> float:
     return a / b
 
 
+def modulo(a: float, b: float) -> float:
+    """Return the remainder of a / b; its sign follows b."""
+    return a % b
+
+
 OPERATIONS = {
     "add": add,
     "subtract": subtract,
     "multiply": multiply,
     "divide": divide,
+    "modulo": modulo,
 }
 
 
