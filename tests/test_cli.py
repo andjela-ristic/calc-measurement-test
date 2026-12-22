@@ -10,6 +10,7 @@ from calc import main
         (["subtract", "2", "5"], "-3"),
         (["multiply", "-2", "1.5"], "-3.0"),
         (["divide", "7", "2"], "3.5"),
+        (["modulo", "7", "3"], "1"),
         (["add", "100000000000000000000", "1"], "100000000000000000001"),
     ],
 )
@@ -24,6 +25,7 @@ def test_prints_result(
     "argv, message",
     [
         (["divide", "1", "0"], "cannot divide by zero"),
+        (["modulo", "1", "0"], "cannot divide by zero"),
         (["add", "two", "3"], "invalid"),
         (["power", "2", "3"], "invalid choice"),
         (["add", "2"], "required"),

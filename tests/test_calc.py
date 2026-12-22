@@ -1,6 +1,6 @@
 import pytest
 
-from calc import add, divide, multiply, subtract
+from calc import add, divide, modulo, multiply, subtract
 
 
 @pytest.mark.parametrize(
@@ -82,3 +82,16 @@ def test_divide(a: float, b: float, expected: float) -> None:
 def test_divide_by_zero_raises(a: float) -> None:
     with pytest.raises(ZeroDivisionError):
         divide(a, 0)
+
+
+@pytest.mark.parametrize(
+    "a, b, expected",
+    [(7, 3, 1), (6, 3, 0), (0, 5, 0), (-7, 3, 2), (7, -3, -2), (5.5, 2, 1.5)],
+)
+def test_modulo(a: float, b: float, expected: float) -> None:
+    assert modulo(a, b) == pytest.approx(expected)
+
+
+def test_modulo_by_zero_raises() -> None:
+    with pytest.raises(ZeroDivisionError):
+        modulo(1, 0)
